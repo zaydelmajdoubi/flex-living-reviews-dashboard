@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flex Living - Reviews Dashboard</title>
+    <link rel="stylesheet" href="/styles.css?v=2">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="/" class="navbar-brand">
+                <div class="navbar-logo">
+                    <i class="fas fa-home"></i>
+                </div>
+                <span class="navbar-title">Flex Living</span>
+            </a>
+            <div class="navbar-nav">
+                <a href="/" class="nav-link active">
+                    <i class="fas fa-chart-bar"></i>
+                    Dashboard
+                </a>
+                <a href="/property/prop_001" class="nav-link">
+                    <i class="fas fa-building"></i>
+                    Properties
+                </a>
+                
+                <!-- Dark Mode Toggle -->
+                <button class="dark-mode-toggle" id="darkModeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <!-- Notification Badge -->
+                <div class="notification-container">
+                    <button class="notification-btn" id="notificationBtn">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge" id="notificationBadge">0</span>
+                    </button>
+                </div>
+                <!-- Print Button -->
+                <button class="print-btn" id="printBtn" title="Print Dashboard">
+                    <i class="fas fa-print"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h3>Quick Filters</h3>
+            </div>
+            <div class="sidebar-filters">
+                <button class="filter-btn active" data-filter="all">
+                    <i class="fas fa-list"></i>
+                    All Reviews
+                    <span class="filter-count" id="allCount">0</span>
+                </button>
+                <button class="filter-btn" data-filter="approved">
+                    <i class="fas fa-check-circle"></i>
+                    Approved
+                    <span class="filter-count" id="approvedCount">0</span>
+                </button>
+                <button class="filter-btn" data-filter="pending">
+                    <i class="fas fa-clock"></i>
+                    Pending
+                    <span class="filter-count" id="pendingCount">0</span>
+                </button>
+                <button class="filter-btn" data-filter="new">
+                    <i class="fas fa-star"></i>
+                    New Reviews
+                    <span class="filter-count" id="newCount">0</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Stats Header -->
+            <section class="stats-header">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="averageRating">0.0</h3>
+                            <p>Average Rating</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="totalReviews">0</h3>
+                            <p>Total Reviews</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="approvedReviews">0</h3>
+                            <p>Approved</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="pendingReviews">0</h3>
+                            <p>Pending</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Filters Section -->
+            <section class="filters-section">
+                <div class="filters-header">
+                    <h2>Reviews</h2>
+                    <div class="filters-controls">
+                        <div class="filter-group">
+                            <label>Property:</label>
+                            <div class="custom-select">
+                                <select id="propertyFilter">
+                                    <option value="">All Properties</option>
+                                </select>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                        </div>
+                        <div class="filter-group">
+                            <label>Rating:</label>
+                            <div class="custom-select">
+                                <select id="ratingFilter">
+                                    <option value="">All Ratings</option>
+                                    <option value="5">5 Stars</option>
+                                    <option value="4">4 Stars</option>
+                                    <option value="3">3 Stars</option>
+                                    <option value="2">2 Stars</option>
+                                    <option value="1">1 Star</option>
+                                </select>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                        </div>
+                        <div class="filter-group">
+                            <label>Category:</label>
+                            <div class="custom-select">
+                                <select id="categoryFilter">
+                                    <option value="">All Categories</option>
+                                </select>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                        </div>
+                        <div class="filter-group">
+                            <label>Channel:</label>
+                            <div class="custom-select">
+                                <select id="channelFilter">
+                                    <option value="">All Channels</option>
+                                </select>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                        </div>
+                        <div class="filter-group">
+                            <label>Status:</label>
+                            <div class="custom-select">
+                                <select id="statusFilter">
+                                    <option value="">All Status</option>
+                                    <option value="true">Approved</option>
+                                    <option value="false">Pending</option>
+                                </select>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                        </div>
+                        <div class="filter-group">
+                            <label>Sort By:</label>
+                            <div class="custom-select">
+                                <select id="sortBy">
+                                    <option value="date">Date</option>
+                                    <option value="rating">Rating</option>
+                                    <option value="guestName">Guest Name</option>
+                                </select>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Reviews Section -->
+            <section class="reviews-section">
+                <div class="reviews-grid" id="reviewsGrid">
+                    <!-- Reviews will be populated here -->
+                </div>
+                
+                <div class="loading" id="loading">
+                    <i class="fas fa-spinner"></i>
+                    <p>Loading reviews...</p>
+                </div>
+
+                <div class="no-reviews" id="noReviews" style="display: none;">
+                    <i class="fas fa-star"></i>
+                    <h3>No reviews found</h3>
+                    <p>Try adjusting your filters to see more results.</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Review Detail Modal -->
+    <div class="modal" id="reviewModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Review Details</h3>
+                <button class="modal-close" id="modalClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Review details will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Modal -->
+    <div class="modal" id="notificationModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>New Reviews</h3>
+                <button class="modal-close" id="notificationModalClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div id="newReviewsList">
+                    <!-- New reviews will be listed here -->
+                </div>
+                <div class="modal-actions">
+                    <button class="btn btn-primary" id="markAllReviewed">
+                        Mark All as Reviewed
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/dashboard.js?v=3"></script>
+</body>
+</html>

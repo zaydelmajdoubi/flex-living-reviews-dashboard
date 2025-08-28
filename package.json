@@ -1,0 +1,22 @@
+{
+  "name": "flex-living-reviews-dashboard",
+  "version": "1.0.0",
+  "description": "A modern reviews dashboard for Flex Living property management",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "vercel-build": "node -e \"console.log('No build step required for Express app')\""
+  },
+  "keywords": ["reviews", "dashboard", "property-management", "flex-living"],
+  "author": "Flex Living Team",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "sentiment": "^5.0.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  }
+}
